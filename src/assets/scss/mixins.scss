@@ -1,0 +1,29 @@
+// Shared SCSS mixins.
+// Injected into every component <style lang="scss"> block through
+// `css.preprocessorOptions.scss.additionalData` in vite.config.ts, so this file
+// must only contain mixins/variables and never emit CSS on its own.
+//
+// The mixin names (`width-restriction`, `flex-center`) are the ones the page
+// components use; their values follow the Figma grid (1920px frames with
+// 80px side gutters, 375px mobile frames with 16px gutters).
+
+$breakpoint-mobile: 850px;
+
+// Centred content column. Uses width + auto margins (not padding) because
+// several pages override `padding` with a shorthand afterwards. The side
+// gutters come from --page-gutter (base.css), which switches at the mobile
+// breakpoint, so the mixin needs no nested @media: the pages declare more
+// properties after `@include width-restriction`, and Sass deprecates
+// declarations that follow nested rules ("mixed-decls").
+@mixin width-restriction {
+    width: calc(100% - var(--page-gutter));
+    max-width: 1760px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

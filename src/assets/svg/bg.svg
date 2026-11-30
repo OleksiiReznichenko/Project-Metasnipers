@@ -1,0 +1,53 @@
+<svg width="1746" height="961" viewBox="0 0 1746 961" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="l0" gradientUnits="userSpaceOnUse" x1="1126.7" y1="89.7" x2="1745.7" y2="708.7">
+      <stop offset="0" stop-color="#FF0051" stop-opacity="0"/>
+      <stop offset="0.46" stop-color="#FF0051"/>
+      <stop offset="1" stop-color="#FF0051" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="l1" gradientUnits="userSpaceOnUse" x1="100.4" y1="94.3" x2="241.8" y2="235.7">
+      <stop offset="0" stop-color="#FF0051" stop-opacity="0"/>
+      <stop offset="0.46" stop-color="#FF0051"/>
+      <stop offset="1" stop-color="#FF0051" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="l2" gradientUnits="userSpaceOnUse" x1="1226.4" y1="677.3" x2="1509.8" y2="960.6">
+      <stop offset="0" stop-color="#FF0051" stop-opacity="0"/>
+      <stop offset="0.46" stop-color="#FF0051"/>
+      <stop offset="1" stop-color="#FF0051" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="l3" gradientUnits="userSpaceOnUse" x1="537" y1="75" x2="820.4" y2="358.4">
+      <stop offset="0" stop-color="#FF0051" stop-opacity="0"/>
+      <stop offset="0.46" stop-color="#FF0051"/>
+      <stop offset="1" stop-color="#FF0051" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="l4" gradientUnits="userSpaceOnUse" x1="1439" y1="0" x2="1580.4" y2="141.4">
+      <stop offset="0" stop-color="#FF0051" stop-opacity="0"/>
+      <stop offset="0.46" stop-color="#FF0051"/>
+      <stop offset="1" stop-color="#FF0051" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="l5" gradientUnits="userSpaceOnUse" x1="0" y1="358" x2="283.4" y2="641.4">
+      <stop offset="0" stop-color="#FF0051" stop-opacity="0"/>
+      <stop offset="0.46" stop-color="#FF0051"/>
+      <stop offset="1" stop-color="#FF0051" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+  <g opacity="0.6">
+    <g filter="url(#glow)" opacity="0.55">
+    <path d="M1126.7 89.7L1745.7 708.7" stroke="url(#l0)" stroke-width="6"/>
+    <path d="M100.4 94.3L241.8 235.7" stroke="url(#l1)" stroke-width="6"/>
+    <path d="M1226.4 677.3L1509.8 960.6" stroke="url(#l2)" stroke-width="6"/>
+    <path d="M537 75L820.4 358.4" stroke="url(#l3)" stroke-width="6"/>
+    <path d="M1439 0L1580.4 141.4" stroke="url(#l4)" stroke-width="6"/>
+    <path d="M0 358L283.4 641.4" stroke="url(#l5)" stroke-width="6"/>
+    </g>
+    <path d="M1126.7 89.7L1745.7 708.7" stroke="url(#l0)" stroke-width="1.4"/>
+    <path d="M100.4 94.3L241.8 235.7" stroke="url(#l1)" stroke-width="1.4"/>
+    <path d="M1226.4 677.3L1509.8 960.6" stroke="url(#l2)" stroke-width="1.4"/>
+    <path d="M537 75L820.4 358.4" stroke="url(#l3)" stroke-width="1.4"/>
+    <path d="M1439 0L1580.4 141.4" stroke="url(#l4)" stroke-width="1.4"/>
+    <path d="M0 358L283.4 641.4" stroke="url(#l5)" stroke-width="1.4"/>
+  </g>
+</svg>

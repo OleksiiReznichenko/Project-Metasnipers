@@ -1,0 +1,176 @@
+/*
+ * Global base styles.
+ *
+ * The rem scale below was derived by comparing the page styles with the
+ * Figma frames (e.g. 1.71rem = 20px, 2.56rem = 30px, 3.42rem = 40px at a
+ * 1920px wide viewport, i.e. 1rem ≈ 11.7px ≈ 0.61vw).
+ */
+
+@font-face {
+    font-family: 'BasementGrotesque';
+    src: url('../fonts/BasementGrotesque-Black_v1.202.woff2') format('woff2'),
+        url('../fonts/BasementGrotesque-Black_v1.202.woff') format('woff');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --color-red: #FF0051;
+    --color-orange: #FF5C00;
+    --color-white: #FFFFFF;
+    --color-black: #000000;
+    --color-grey: #141414;
+    --color-card: rgba(20, 20, 20, 0.6);
+    --color-muted: #8A939B;
+    --color-success: #19E28F;
+    --app-height: 100vh;
+    /* side gutters of the centred content column (width-restriction mixin) */
+    --page-gutter: 13.7rem;
+    --font-title: 'BasementGrotesque', 'Arial Black', Impact, sans-serif;
+    --font-text: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    /* Desktop layouts scale with the viewport like the 1920px Figma frames.
+       The height term keeps very wide/short windows from overflowing. */
+    font-size: min(0.61vw, 1.17vh);
+    background-color: var(--color-black);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+@media only screen and (max-width: 850px) {
+    :root {
+        --page-gutter: 32px;
+    }
+
+    html {
+        /* Mobile styles are written in px; rem is only used for spacing that
+           the pages do not override. */
+        font-size: 6.5px;
+    }
+}
+
+body {
+    min-height: 100%;
+    background-color: var(--color-black);
+    color: var(--color-white);
+    font-family: var(--font-text);
+    font-weight: 500;
+    line-height: 1.2;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+    position: relative;
+    min-height: var(--app-height);
+    overflow-x: clip;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Note: SVGs stay inline on purpose — the surviving page buttons place an
+   inline <svg> icon next to their label inside one span. */
+img {
+    display: block;
+    max-width: none;
+    user-select: none;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+::selection {
+    background-color: var(--color-red);
+    color: var(--color-white);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-red);
+    outline-offset: 4px;
+}
+
+/* programmatic focus target of the "skip to content" link */
+#main-content:focus {
+    outline: none;
+}
+
+.page {
+    position: relative;
+    min-height: var(--app-height);
+    width: 100%;
+}
+
+.red {
+    color: var(--color-red);
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Route transition used by <Transition name="fade" mode="out-in"> in App.vue */
+.fade-enter-active,
+.fade-leave-active {
+    transition: opacity 0.25s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+    opacity: 0;
+}
+
+/* Lock page scroll while an overlay (mobile menu, dialog) is open */
+html.scroll-locked,
+html.scroll-locked body {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    /* Transitions are switched off with 0s, not with a tiny duration: since
+       transition-property defaults to "all", a tiny duration would make every
+       style change a transition, and GSAP would record half-applied values. */
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0s !important;
+    }
+}
